@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Completo de C#</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --sidebar-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --primary-color: #dc143c; /* Crimson */
+            --primary-hover: #b01030;
+            --code-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Menu Lateral */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 2px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-button:hover, .nav-button.active {
+            background-color: rgba(220, 20, 60, 0.1);
+            border-left-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Área de Conteúdo */
+        .content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .topic {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .topic.active {
+            display: block;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 32px;
+            border-bottom: 2px solid var(--sidebar-bg);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin: 20px 0 10px 0;
+            color: #fff;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        /* Estilo para blocos de código */
+        pre {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #ffb86c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>C# Master</h2>
+        <button class="nav-button active" onclick="showTopic('intro', this)">1. Introdução</button>
+        <button class="nav-button" onclick="showTopic('variaveis', this)">2. Variáveis e Tipos</button>
+        <button class="nav-button" onclick="showTopic('operadores', this)">3. Operadores</button>
+        <button class="nav-button" onclick="showTopic('estruturas', this)">4. Controle de Fluxo</button>
+        <button class="nav-button" onclick="showTopic('poo', this)">5. Orientação a Objetos</button>
+    </div>
+
+    <div class="content">
+        
+        <div id="intro" class="topic active">
+            <h1>Introdução ao C#</h1>
+            <p>O <strong>C#</strong> (lê-se "C Sharp") é uma linguagem de programação moderna, orientada a objetos e fortemente tipada, desenvolvida pela Microsoft como parte da plataforma .NET.</p>
+            <h3>Por que aprender C#?</h3>
+            <p>É amplamente utilizado para desenvolver aplicativos Windows, serviços web, jogos (usando a engine Unity) e aplicativos móveis.</p>
+            <h3>Seu primeiro código (Hello World)</h3>
+            <pre><code>using System;
+
+class Program 
+{
+    static void Main() 
+    {
+        Console.WriteLine("Olá, Mundo!");
+    }
+}</code></pre>
+            <p>A função <code>Main</code> é o ponto de entrada de qualquer aplicação C#. O <code>Console.WriteLine</code> é usado para imprimir texto na tela.</p>
+        </div>
+
+        <div id="variaveis" class="topic">
+            <h1>Variáveis e Tipos de Dados</h1>
+            <p>Como o C# é fortemente tipado, você precisa declarar o tipo de dado que uma variável vai armazenar antes de usá-la.</p>
+            <h3>Tipos Primitivos Comuns</h3>
+            <ul>
+                <li><strong>int:</strong> Números inteiros (ex: 10, -5)</li>
+                <li><strong>double / float:</strong> Números decimais (ex: 3.14)</li>
+                <li><strong>string:</strong> Textos (ex: "Aesthetic")</li>
+                <li><strong>bool:</strong> Verdadeiro ou falso (true / false)</li>
+            </ul>
+            <h3>Exemplo de Código</h3>
+            <pre><code>int idade = 20;
+string nome = "Desenvolvedor";
+bool estaOnline = true;
+double saldo = 150.50;
+
+Console.WriteLine($"Nome: {nome}, Idade: {idade}");</code></pre>
+        </div>
+
+        <div id="operadores" class="topic">
+            <h1>Operadores</h1>
+            <p>Os operadores permitem realizar cálculos matemáticos ou lógicos com as variáveis.</p>
+            <h3>Operadores Aritméticos</h3>
+            <p>Soma (<code>+</code>), Subtração (<code>-</code>), Multiplicação (<code>*</code>), Divisão (<code>/</code>) e Resto da divisão (<code>%</code>).</p>
+            <h3>Operadores de Comparação</h3>
+            <p>Maior (<code>></code>), Menor (<code><</code>), Igual (<code>==</code>), Diferente (<code>!=</code>).</p>
+            <pre><code>int a = 10;
+int b = 5;
+int soma = a + b; // 15
+bool ehMaior = a > b; // true</code></pre>
+        </div>
+
+        <div id="estruturas" class="topic">
+            <h1>Estruturas de Controle de Fluxo</h1>
+            <p>Permitem que seu programa tome decisões e repita ações de forma automatizada.</p>
+            <h3>Condicionais (If / Else)</h3>
+            <pre><code>int vida = 50;
+
+if (vida > 0) 
+{
+    Console.WriteLine("O jogador está vivo.");
+} 
+else 
+{
+    Console.WriteLine("Game Over.");
+}</code></pre>
+            <h3>Laços de Repetição (For / While)</h3>
+            <p>Úteis para executar blocos de código várias vezes.</p>
+            <pre><code>// Imprime números de 1 a 5
+for (int i = 1; i <= 5; i++) 
+{
+    Console.WriteLine(i);
+}</code></pre>
+        </div>
+
+        <div id="poo" class="topic">
+            <h1>Programação Orientada a Objetos (POO)</h1>
+            <p>O C# gira em torno da POO. Isso significa que você modela as coisas do mundo real em <strong>Classes</strong> e <strong>Objetos</strong>.</p>
+            <h3>Classes e Objetos</h3>
+            <p>Uma <strong>Classe</strong> é como uma planta (molde). O <strong>Objeto</strong> é a casa construída a partir desse molde.</p>
+            <pre><code>// Definindo a Classe
+class Jogador 
+{
+    public string Nome;
+    public int Nivel;
+
+    public void Atacar() 
+    {
+        Console.WriteLine(Nome + " realizou um ataque!");
+    }
+}
+
+// Criando um Objeto (na função Main)
+Jogador p1 = new Jogador();
+p1.Nome = "Inkingo";
+p1.Nivel = 99;
+p1.Atacar(); // Saída: Inkingo realizou um ataque!</code></pre>
+        </div>
+
+    </div>
+
+    <script>
+        function showTopic(topicId, btnElement) {
+            // Esconder todos os tópicos
+            const topics = document.querySelectorAll('.topic');
+            topics.forEach(topic => {
+                topic.classList.remove('active');
+            });
+
+            // Remover classe active de todos os botões
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar o tópico selecionado e marcar botão como ativo
+            document.getElementById(topicId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+                                                                                                             </html>
+                                                                                                             
